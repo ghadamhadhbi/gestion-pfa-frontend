@@ -8,19 +8,32 @@ import { JurySoutenanceService } from './services/JurySoutenance.service';
 // 👇 import your SharedModule here
 import { SharedModule } from './shared/shared.module';
 import { ChefDepartementModule } from './chef-departement/chef-departement.module';
+import { RouterModule } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { AuthModule } from './auth/auth.module';
+import { AuthService } from './services/auth.service';
+import { EnseignantService } from './services/enseignant.service';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+  
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     SharedModule,
-    HttpClientModule
+    HttpClientModule,
+    RouterModule.forRoot([]),
+    MatMenuModule,
+    AuthModule
     
   ],
-  providers: [],
+  providers: [    AuthService,
+    
+    SoutenanceService,
+    EnseignantService
+],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

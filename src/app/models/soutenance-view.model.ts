@@ -33,7 +33,9 @@ export interface SoutenanceView {
 }
 export interface JuryMemberDTO {
   enseignantId: number;
-  role: JuryRole;
+  role: string;
+  fullName?: string;
+  nomComplet?: string;
 }
 export enum JuryRole {
   ENCADRANT = 'encadrant',

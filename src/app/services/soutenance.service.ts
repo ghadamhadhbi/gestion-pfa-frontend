@@ -128,10 +128,21 @@ export class SoutenanceService {
           });
         }
         
-        // Convert juryMembers to jury
-        view.juryMembers = s.juryMembers;
+        // Convert juryMembers to jury with proper fullName
+        view.juryMembers = s.juryMembers.map((member: JuryMemberDTO) => {
+          // Ensure fullName is populated
+          if (!member.fullName && !member.nomComplet) {
+            // Look up in the encadrant/examinateur fields if available
+            const role = member.role.toLowerCase();
+            if (role === 'encadrant' && view.encadrant !== 'Non assigné') {
+              member.fullName = view.encadrant;
+            } else if (role === 'examinateur' && view.examinateur !== 'Non assigné') {
+              member.fullName = view.examinateur;
+            }
+          }
+          return member;
+        });
       }
-      
       return view;
     });
   }
@@ -207,7 +218,8 @@ export class SoutenanceService {
       // Convert jury to juryMembers for API compatibility
       view.juryMembers = view.jury.map(j => ({
         enseignantId: j.enseignant.id,
-        role: j.role
+        role: j.role,
+        fullName: j.fullName || `${j.enseignant.prenom || ''} ${j.enseignant.nom || ''}`.trim()
       }));
     }
     
@@ -403,4 +415,30 @@ export class SoutenanceService {
       catchError(this.handleError)
     );
   }
+
+
+  getSoutenanceByBinomeId(binomeId: number): Observable<SoutenanceView | null> {
+    const url = `${this.apiUrl}/by-binome/${binomeId}`;
+    return this.http.get<any>(url, this.getHttpOptions()).pipe(
+      tap(data => console.log(`Soutenance fetched for binome ${binomeId}:`, data)),
+      map(soutenance => {
+        // Check if response is direct API format or needs mapping
+        if (soutenance) {
+          if (soutenance.dateSoutenance !== undefined) {
+            // This is already in the API response format
+            return this.processRawSoutenances([soutenance])[0];
+          } else {
+            // This needs to be mapped from Soutenance format
+            return this.mapToSoutenanceView(soutenance);
+          }
+        }
+        return null;
+      }),
+      catchError((error: HttpErrorResponse) => {
+       
+        return this.handleError(error);
+      })
+    );
+  }
+  
 }

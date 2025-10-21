@@ -3,15 +3,33 @@ import { CommonModule } from '@angular/common';
 
 import { EtudiantRoutingModule } from './etudiant-routing.module';
 import { EtudiantComponent } from './etudiant.component';
+import { ListeDesProjetComponent } from './liste-des-projet/liste-des-projet.component';
+import { ListeDesChoixComponent } from './liste-des-choix/liste-des-choix.component';
+import { EspaceAffichageComponent } from './espace-affichage/espace-affichage.component';
+import { EspaceEchangeComponent } from './espace-echange/espace-echange.component';
+import { DocumentsComponent } from './documents/documents.component';
+import { SharedModule } from '../shared/shared.module'; 
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { MatMenuModule } from '@angular/material/menu';
 
 
 @NgModule({
   declarations: [
-    EtudiantComponent
+    EtudiantComponent,
+    DocumentsComponent,
+    EspaceAffichageComponent,
+    EspaceEchangeComponent,
+    ListeDesChoixComponent,
+    ListeDesProjetComponent
   ],
   imports: [
     CommonModule,
-    EtudiantRoutingModule
+    EtudiantRoutingModule,
+    SharedModule,
+    FormsModule,
+    HttpClientModule,
+    MatMenuModule
   ]
 })
 export class EtudiantModule { }

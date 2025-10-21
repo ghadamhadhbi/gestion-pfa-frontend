@@ -1,0 +1,15 @@
+<div class="user-profile-container">
+  <div class="notification-icon" (click)="toggleNotifications()">
+    <i class="bell-icon"></i>
+    <span class="notification-badge" *ngIf="unreadNotifications > 0">{{
+      unreadNotifications
+    }}</span>
+  </div>
+
+  <div class="user-info">
+    <span class="user-name">{{ userName }}</span>
+    <div class="user-avatar">
+      <img src="assets/images/avatar.jpg" alt="Profile" />
+    </div>
+  </div>
+</div>
